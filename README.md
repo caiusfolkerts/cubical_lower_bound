@@ -1,14 +1,30 @@
 # Face numbers of cubical polytopes
 
-[![Palomar preflight](https://github.com/caiusfolkerts/cubical_lower_bound/actions/workflows/palomar-preflight.yml/badge.svg?branch=main)](https://github.com/caiusfolkerts/cubical_lower_bound/actions/workflows/palomar-preflight.yml)
-[![Lean 4.35.0](https://img.shields.io/badge/Lean-4.35.0-blue)](lean-toolchain)
-[![Apache 2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
+[![Palomar preflight](https://github.com/caiusfolkerts/cubical_lower_bound/actions/workflows/palomar-preflight.yml/badge.svg?branch=main)](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948)
 
-This project contains the full Lean 4 formalisation for all principal results in my paper [*Face numbers of cubical polytopes*](paper.pdf). The standalone package comes from the [v9 source snapshot](https://github.com/caiusdfolkerts/palomar-submissions/tree/754a6b6efbf15863fca78489139a29ce67036d28/cubical_lower_bound).
+Lean 4 formalisation accompanying Caius Folkerts’s paper *Face numbers of cubical polytopes*.
 
-## Verification
+## Abstract
 
-If you have Elan and Git installed, run below commands from this directory. If not, you'll have to install them first!
+We prove the cubical lower bound conjecture. In each dimension, the face numbers of a stacked cubical polytope are affine functions of its number of vertices. We show that these functions give lower bounds for the face numbers of every cubical polytope of that dimension. Our argument does not require convexity and gives the same bounds for connected cubical homology manifolds without boundary whose graphs are bipartite.
+
+## Formalisation
+
+| Result in the revised manuscript | Lean declaration |
+| --- | --- |
+| Theorem 1.1. The edge bound and equality for stacked cubical polytopes | [edge_bound](source/cubical/polytope/main.lean#L29), [edge_equality_real](source/cubical/polytope/stacking_sharpness_real.lean#L21) |
+| Equation (1.2). The edge bound refined by the sizes of the two colour classes | [strengthened_edge_bound](source/cubical/polytope/main_higher.lean#L61) |
+| Lemma 2.1. A generic bipartite motion is determined by its restriction to a facet | [generic_facet_determination](source/cubical/polytope/generic_theorems.lean#L107) |
+| Corollary 3.1. The strengthened edge bound for connected closed cubical homology manifolds with bipartite graphs | [IsClosedHomologyManifold.strengthened_edge_bound](source/cubical/pl/homology_manifold.lean#L47) |
+| Following Corollary 3.1. Bipartiteness and the edge bound for mod-two cubical homology spheres | [IsHomologySphere.strengthened_edge_bound](source/cubical/pl/homology_manifold.lean#L78) |
+| Corollary 3.2. Higher-face and facet bounds for cubical polytopes | [face_lower_bound](source/cubical/polytope/face_bounds.lean#L87), [facet_lower_bound](source/cubical/polytope/face_bounds.lean#L110) |
+| Corollary 3.2. Equality for stacked cubical polytopes | [face_equality_real](source/cubical/polytope/stacking_sharpness_real.lean#L35), [facet_equality_real](source/cubical/polytope/stacking_sharpness_real.lean#L55) |
+
+The manifold formalisation covers the edge bound. The revised manuscript also extends the higher-face bounds to these manifolds. The [included PDF](paper.pdf) is the earlier draft accompanying the verified snapshot.
+
+## Building
+
+With [elan](https://github.com/leanprover/elan) installed, run from the repository root.
 
 ```sh
 lake exe cache get
@@ -16,25 +32,8 @@ lake build
 lake build Challenge Solution
 ```
 
-The Palomar preflight workflow runs full mechanical verification on the pushed commit. Its Actions run contains the mechanical report for the root-level [Comparator configuration](comparator.json) and [submission metadata](formalization.yaml).
+## Verification
 
-## Main results
+[Click here for the verification record](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948). Palomar checked the selected statements in [Challenge.lean](Challenge.lean) against [Solution.lean](Solution.lean) using [Comparator](comparator.json). The statement file uses deliberate placeholders for this comparison.
 
-Here's a guide to help you navigate this repo! All verified theorems/propositions/corollaries are linked to their corresponding Lean4 declarations in the table below.
-
-| Paper result | Lean statement |
-| --- | --- |
-| Theorem 1.1, `d ≥ 3` | `IsCubical.edge_bound`, `IsCubical.edge_bound_nat` |
-| Equation (3.1), `d ≥ 4` | `IsCubical.strengthened_edge_bound`, `IsCubical.strengthened_edge_bound_nat` |
-| Bipartition for convex cubical `d ≥ 3` | `IsCubical.bipartite` |
-| Local propagation in Lemma 2.1 | `IsCubical.generic_local_propagation` |
-| Lemma 2.1, facet restriction and equation (2.3) | `IsCubical.generic_facet_determination` |
-| Page 4, connected closed cubical homology manifolds over a field, with bipartite graph | `IsClosedHomologyManifold.strengthened_edge_bound` |
-| Page 4, cubical homology spheres over the two-element field | `IsHomologySphere.strengthened_edge_bound` |
-| PL-sphere specialization | `cubical_pl_lower_bound`, `strengthened_edge_bound` |
-| Corollary 3.1, every `1 ≤ i ≤ d−2`, `d ≥ 3` | `IsCubical.face_lower_bound` |
-| Corollary 3.1, facets | `IsCubical.facet_lower_bound` |
-| Final strengthened face/facet formulas | `IsCubical.strengthened_face_lower_bound`, `IsCubical.strengthened_facet_lower_bound` |
-| Complete cube f-vector and equality cases | `standardCube_faceNumber`, `standardCube_face_equality`, `standardCube_facet_equality` |
-| Stacking preserves cubicality | `FacetStacking.isCubical`, `IsStackedCubical.isCubical` |
-| Every finite realized stacking sequence attains the bounds | `IsStackedCubical.edge_equality_real`, `IsStackedCubical.face_equality_real`, `IsStackedCubical.facet_equality_real` |
+The verified proofs use only Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`.

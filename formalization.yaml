@@ -23,7 +23,7 @@ sources:
   - Caius Folkerts
   type: paper
   relationship: formalizes
-  location: paper.pdf
+  location: Theorem 1.1 and Corollary 3.1 in the v9 manuscript
   note: Bulletin submission v9, Theorem 1.1, Corollary 3.1, the strengthened formulas, stacking equality
     and both page 4 extensions of equation (3.1).
 related_formalizations:

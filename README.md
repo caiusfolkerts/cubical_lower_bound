@@ -2,7 +2,7 @@
 
 [![Palomar preflight](https://github.com/caiusfolkerts/cubical_lower_bound/actions/workflows/palomar-preflight.yml/badge.svg?branch=main)](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948)
 
-Lean 4 formalisation accompanying Caius Folkerts’s paper *Face numbers of cubical polytopes*.
+Accompanying Lean 4 formalisation for my paper *Face numbers of cubical polytopes*.
 
 ## Abstract
 
@@ -20,11 +20,9 @@ We prove the cubical lower bound conjecture. In each dimension, the face numbers
 | Corollary 3.2. Higher-face and facet bounds for cubical polytopes | [face_lower_bound](source/cubical/polytope/face_bounds.lean#L87), [facet_lower_bound](source/cubical/polytope/face_bounds.lean#L110) |
 | Corollary 3.2. Equality for stacked cubical polytopes | [face_equality_real](source/cubical/polytope/stacking_sharpness_real.lean#L35), [facet_equality_real](source/cubical/polytope/stacking_sharpness_real.lean#L55) |
 
-The manifold formalisation covers the edge bound. The revised manuscript also extends the higher-face bounds to these manifolds. The [included PDF](paper.pdf) is the earlier draft accompanying the verified snapshot.
-
 ## Building
 
-With [elan](https://github.com/leanprover/elan) installed, run from the repository root.
+With [elan](https://github.com/leanprover/elan) installed, you can run from the repository root.
 
 ```sh
 lake exe cache get
@@ -34,6 +32,4 @@ lake build Challenge Solution
 
 ## Verification
 
-[Click here for the verification record](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948). Palomar checked the selected statements in [Challenge.lean](Challenge.lean) against [Solution.lean](Solution.lean) using [Comparator](comparator.json). The statement file uses deliberate placeholders for this comparison.
-
-The verified proofs use only Lean’s standard axioms `propext`, `Classical.choice`, and `Quot.sound`.
+[Click here for the verification record](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948). Selected statements were checked by Palomar in [Challenge.lean](Challenge.lean) against [Solution.lean](Solution.lean) using [Comparator].(comparator.json). 

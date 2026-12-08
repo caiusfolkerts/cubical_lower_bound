@@ -32,4 +32,6 @@ lake build Challenge Solution
 
 ## Verification
 
+See the Palomar registry entry [PALOMAR-2026-12-06-000027 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000027&version=1).
+
 [Click here for the verification record](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948). Selected statements were checked by Palomar in [Challenge.lean](Challenge.lean) against [Solution.lean](Solution.lean) using [Comparator].(comparator.json). 

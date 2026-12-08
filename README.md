@@ -2,6 +2,8 @@
 
 [![Palomar preflight](https://github.com/caiusfolkerts/cubical_lower_bound/actions/workflows/palomar-preflight.yml/badge.svg?branch=main)](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948)
 
+[Paper on my website](https://caiusfolkerts.com/research/papers/cubical-polytopes/)
+
 Accompanying Lean 4 formalisation for my paper *Face numbers of cubical polytopes*.
 
 ## Abstract
@@ -32,6 +34,6 @@ lake build Challenge Solution
 
 ## Verification
 
-This formalisation is independently verified by Palomar ([PALOMAR-2026-12-06-000027 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000027&version=1)). The entry covers the v9 manuscript’s edge bound (Theorem 1.1), higher-face bounds, equality for stacked cubical polytopes, and the strengthened edge bound for closed bipartite cubical homology manifolds.
+This formalisation has been independently verified with Palomar ([PALOMAR-2026-12-06-000027 v1](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-06-000027&version=1)). The entry covers the v9 manuscript’s edge bound (Theorem 1.1), higher-face bounds, equality for stacked cubical polytopes, and the strengthened edge bound for closed bipartite cubical homology manifolds.
 
 [Click here for the verification record](https://github.com/PalomarRegistry/PalomarSubmission/actions/runs/45806072948). Selected statements were checked by Palomar in [Challenge.lean](Challenge.lean) against [Solution.lean](Solution.lean) using [Comparator].(comparator.json). 
